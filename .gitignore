@@ -1,0 +1,5 @@
+git rm -r -f --cached --ignore-unmatch .venv
+.venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
