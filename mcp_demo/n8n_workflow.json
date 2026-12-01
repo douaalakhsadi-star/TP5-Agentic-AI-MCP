@@ -1,0 +1,116 @@
+{
+  "name": "TP5 - Agent MCP avec Ollama",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "889dc8b9-fb52-4da4-ae94-c7b5fb8e81d3",
+      "name": "When chat message received",
+      "webhookId": "ee06a416-3d00-4075-8e1c-5a746edb1831"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Tu es un assistant mathématique intelligent.\nUtilise obligatoirement les outils MCP addition et multiplication pour effectuer les calculs.\nRéponds brièvement en français."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "44568348-73c0-43ee-92ae-1fd33011b00e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "=qwen3:1.7b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "5f2dbc90-07f1-4b06-934a-744a3fe306b0",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "n9Wk6d7YsgMhr11u",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "endpointUrl": "=http://127.0.0.1:8000/mcp",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.2,
+      "position": [
+        176,
+        208
+      ],
+      "id": "712b8a2f-76c6-4d3a-b7a8-9e9c9242c272",
+      "name": "MCP Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f4ecd91e-064d-4224-9f4f-772839132776",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "76517ec76a0c092f7c26c69c36ca9d95ba4eaca8fd8dd56f41f00f4ea5d4726e"
+  },
+  "id": "CM9U3hrC5576MnVs",
+  "tags": []
+}
