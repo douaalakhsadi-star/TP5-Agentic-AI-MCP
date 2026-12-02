@@ -1,6 +1,7 @@
 {
     "dependencies": ["."],
     "graphs": {
-        "chatbot": "./studio/agent.py:graph"
+        "chatbot": "./studio/agent.py:graph",
+        "agentic_rag": "./studio/rag_agent.py:graph"
     }
 }

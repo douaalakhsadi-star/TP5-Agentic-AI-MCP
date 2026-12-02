@@ -1,69 +1,131 @@
 import streamlit as st
-from studio.agent import graph
-from langchain_core.messages import HumanMessage, AIMessage
 
-# Configuration de la page
-st.set_page_config(
-    page_title="Agentic AI - TP5",
-    page_icon="🤖",
-    layout="centered"
+from studio.rag_agent import graph
+
+from langchain_core.messages import (
+    HumanMessage,
+    AIMessage,
+    ToolMessage
 )
 
-st.title("🤖 Agentic AI - LangGraph")
 
-st.caption("Chatbot intelligent avec LangGraph, Ollama et Streamlit")
+# ==================================================
+# 1. Configuration
+# ==================================================
 
-# Barre latérale
+st.set_page_config(
+    page_title="Agentic RAG - TP5",
+    page_icon="📚",
+    layout="wide"
+)
+
+st.title("📚 Agentic RAG - LangGraph")
+
+st.caption(
+    "Assistant intelligent pour le cours Agentic AI et MCP"
+)
+
+
+# ==================================================
+# 2. Barre latérale
+# ==================================================
+
 with st.sidebar:
 
     st.header("Configuration")
 
-    st.success("Modèle : Qwen3:1.7b")
+    st.success("LLM : Qwen3:1.7b")
+
+    st.info("Embeddings : nomic-embed-text")
+
+    st.info("Base vectorielle : ChromaDB")
 
     st.info("Framework : LangGraph")
 
+    st.divider()
+
+    st.header("Document")
+
+    st.write(
+        "Support Résumé Agentic AI et MCP - Pr. YOUSSFI"
+    )
+
+    st.divider()
+
     if st.button("Nouvelle conversation"):
+
         st.session_state.messages = []
+
         st.rerun()
 
-# Initialisation de la mémoire
+
+# ==================================================
+# 3. Mémoire
+# ==================================================
+
 if "messages" not in st.session_state:
+
     st.session_state.messages = []
 
-# Affichage de l'historique
+
+# ==================================================
+# 4. Historique
+# ==================================================
+
 for message in st.session_state.messages:
 
-    role = "user" if isinstance(
-        message, HumanMessage
-    ) else "assistant"
+    if isinstance(message, HumanMessage):
 
-    with st.chat_message(role):
-        st.markdown(message.content)
+        with st.chat_message("user"):
 
-# Saisie utilisateur
-prompt = st.chat_input("Posez votre question...")
+            st.markdown(message.content)
 
-if prompt:
+    elif isinstance(message, ToolMessage):
 
-    user_message = HumanMessage(content=prompt)
+        with st.expander("📄 Passages documentaires récupérés"):
+
+            st.write(message.content)
+
+    elif isinstance(message, AIMessage) and not message.tool_calls:
+
+        with st.chat_message("assistant"):
+
+            st.markdown(message.content)
+
+
+# ==================================================
+# 5. Question utilisateur
+# ==================================================
+
+question = st.chat_input(
+    "Posez une question sur le cours..."
+)
+
+if question:
+
+    user_message = HumanMessage(content=question)
 
     st.session_state.messages.append(user_message)
 
     with st.chat_message("user"):
-        st.markdown(prompt)
 
-    with st.chat_message("assistant"):
+        st.markdown(question)
 
-        with st.spinner("L'agent réfléchit..."):
+    try:
 
-            result = graph.invoke({
-                "messages": st.session_state.messages
-            })
+        with st.spinner("Recherche dans le PDF du cours..."):
 
-            response = result["messages"][-1].content
+            result = graph.invoke(
+                {
+                    "messages": st.session_state.messages
+                },
+                config={"recursion_limit": 15}
+            )
 
-            st.markdown(response)
+        st.session_state.messages = result["messages"]
 
-    st.session_state.messages.append(
-        AIMessage(content=response)
-    )
+        st.rerun()
+
+    except Exception as e:
+
+        st.error(f"Erreur : {e}")
