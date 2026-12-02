@@ -359,7 +359,20 @@ a obtenu une similarité de 1.0000.
 - Certains workflows utilisent un routage déterministe
   ou des mécanismes de secours pour améliorer leur stabilité.
 - Certains tests secondaires des notebooks restent à confirmer.
+ 
+ ### Validation du chatbot Agentic RAG
 
+Le chatbot documentaire utilise LangGraph, Qwen3:1.7b, ChromaDB et Nomic Embed Text.
+
+Il recherche les passages pertinents dans le support PDF du cours avant de générer une réponse.
+
+Le graphe comprend trois nœuds :
+
+- agent_recherche
+- tools
+- generer_reponse
+
+Le chatbot a été testé avec succès dans LangGraph Studio et dans une interface Streamlit permettant également de consulter les passages documentaires récupérés.
 ## 12. Conclusion
 
 Ce TP a permis de mettre en pratique les concepts
