@@ -1,5 +1,6 @@
-git rm -r -f --cached --ignore-unmatch .venv
-.venv/
 .env
+.venv/
 __pycache__/
+*.pyc
+.langgraph_api/
 .ipynb_checkpoints/

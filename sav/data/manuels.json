@@ -1,0 +1,29 @@
+[
+    {
+        "appareil": "PX-200",
+        "type": "imprimante",
+        "page": 4,
+        "source": "PX200-p4",
+        "texte": "Le voyant orange clignotant indique un problème d'alimentation du papier. Vérifiez le bac à papier et retirez le papier coincé.",
+        "image_ref": "img_px200_01",
+        "description_image": "Pictogramme orange représentant une feuille de papier."
+    },
+    {
+        "appareil": "PX-200",
+        "type": "imprimante",
+        "page": 5,
+        "source": "PX200-p5",
+        "texte": "Un voyant rouge indique un problème de cartouche ou une erreur matérielle.",
+        "image_ref": "img_px200_02",
+        "description_image": "Voyant rouge représentant une cartouche."
+    },
+    {
+        "appareil": "PX-200",
+        "type": "imprimante",
+        "page": 6,
+        "source": "PX200-p6",
+        "texte": "Pour réinitialiser l'imprimante, éteignez-la puis rallumez-la après 30 secondes.",
+        "image_ref": "img_px200_03",
+        "description_image": "Bouton de mise sous tension."
+    }
+]
